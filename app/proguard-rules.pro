@@ -1,0 +1,1 @@
+# ResiMemo ProGuard rules

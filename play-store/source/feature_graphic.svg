@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="#F7F5F0"/>
+  <!-- Left: app icon area -->
+  <g transform="translate(48,140) scale(0.9)">
+    <rect width="220" height="220" rx="44" fill="#EDF2ED"/>
+    <rect x="62" y="40" width="96" height="130" rx="6" fill="#FFFFFF"/>
+    <rect x="72" y="58" width="76" height="4" fill="#BCAAA4"/>
+    <rect x="72" y="72" width="60" height="4" fill="#BCAAA4"/>
+    <rect x="72" y="86" width="44" height="4" fill="#BCAAA4"/>
+    <circle cx="110" cy="52" r="16" fill="#388E3C"/>
+    <text x="110" y="57" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">•</text>
+    <path fill="#388E3C" d="M118,130 L132,144 L168,98 L160,90 L132,126 L124,118 Z"/>
+  </g>
+  <!-- Center text -->
+  <text x="300" y="210" font-family="sans-serif" font-size="52" font-weight="700" fill="#2E7D32">мЈь»ТЇНWf2</text>
+  <text x="300" y="270" font-family="sans-serif" font-size="28" fill="#1C1C1C">н∞§уБnЈу„лґ?</text>
+  <!-- Right cards -->
+  <rect x="660" y="110" width="110" height="280" rx="18" fill="#FFFFFF" stroke="#DDEFE3" stroke-width="2"/>
+  <text x="715" y="250" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#1C1C1C">%∆</text>
+  <rect x="780" y="130" width="110" height="260" rx="18" fill="#FFFFFF" stroke="#DDEFE3" stroke-width="2"/>
+  <text x="835" y="260" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#1C1C1C">Ђмујь</text>
+  <rect x="890" y="150" width="110" height="240" rx="18" fill="#FFFFFF" stroke="#DDEFE3" stroke-width="2"/>
+  <text x="945" y="270" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#1C1C1C">"</text>
+</svg>

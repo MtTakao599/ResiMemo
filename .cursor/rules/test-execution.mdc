@@ -1,0 +1,36 @@
+---
+description: 実装中は関連テストのみ実行し、最終確認時だけ全テストを回す
+alwaysApply: true
+---
+
+# テスト実行方針
+
+実装中は関連テストだけ実行する。毎回 `./gradlew testDebugUnitTest`（全件）は回さない。
+
+## 実装中（スコープ限定）
+
+| 作業内容 | 実行するテスト |
+|---------|---------------|
+| 店舗別 OCR 修正 | 該当 `*ReceiptOcrTest`（例: `KeioReceiptOcrTest`, `DaisoReceiptOcrTest`）＋必要なら `StoreHeuristicsTest`, `OcrExtractorTest` |
+| カテゴリ修正 | `CategoryClassifierTest`, `CategoryIndexTest` |
+| PDF 修正 | `MonthlyPdfExporterTest` |
+| ViewModel 修正 | 該当 `*ViewModelTest` |
+| 画像読み込み / 撮影 UI | `ReceiptImageLoaderTest`, `ReceiptCaptureHelperTest` など該当 util/ui テスト |
+
+```powershell
+.\gradlew testDebugUnitTest --tests "com.mttakao.resimemo.domain.ocr.DaisoReceiptOcrTest"
+```
+
+複数指定は `--tests` を繰り返す。
+
+## 最終確認時
+
+作業完了・ユーザーへの報告前に `./gradlew testDebugUnitTest` で全件実行する。
+
+## 例外（実装中でも全テスト）
+
+以下に該当する場合は途中でも全テストを実行する:
+
+- `OcrExtractor.kt`, `SplitLineItemExtractor.kt`, `CategoryClassifier.kt` など横断的な基盤変更
+- 複数店舗・複数機能にまたがるリファクタ
+- 依存関係・ビルド設定・DB スキーマの変更

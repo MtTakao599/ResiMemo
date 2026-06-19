@@ -1,0 +1,21 @@
+{
+  "ocrText": "ローソン\n横浜新山下三丁目店\n2026年6月14日(日) 03:21\nピザロール ハム＆チーズ ¥270\nMACHIアイスカフェラテ ¥957\nたまごサンド ¥957\n小計 ¥957\n(内消費税等 ¥70)\n合計 ¥957\nお預かり ¥957\n神奈川県横浜市中区新山下3-1\nTEL 045-000-0000",
+  "localCandidate": {
+    "storeName": "横浜新山下三丁目店",
+    "purchasedAt": "2026-06-14",
+    "subtotalAmount": null,
+    "taxAmount": 70,
+    "totalAmount": null,
+    "items": [
+      { "name": "神奈川県横浜市中区新山下3-1", "amount": 4 },
+      { "name": "ピザロールhA&チーズ", "amount": 390 }
+    ]
+  },
+  "categoryPaths": [
+    "食費 > 食材 > 野菜",
+    "食費 > 食材 > 惣菜",
+    "食費 > 外食"
+  ],
+  "appVersion": "0.5.0",
+  "locale": "ja-JP"
+}

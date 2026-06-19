@@ -1,0 +1,24 @@
+name = "resimemo-ai-relay"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# 非シークレットの設定
+[vars]
+# 利用する Gemini モデル名（Google AI Studio のプロジェクトで利用可能なものを指定）
+# 変更後は `npm run deploy` で再デプロイしてください。
+#
+# 無料枠の例（2026年時点。プロジェクトにより利用可否・上限は異なります）:
+#   gemini-2.5-flash        … 無料枠あり（推奨・既定）
+#   gemini-2.5-flash-lite   … 無料枠あり（軽量・高 RPD）
+#   gemini-2.0-flash-lite   … プロジェクトにより無料枠あり
+#
+# 無料枠 limit: 0 になる例:
+#   gemini-2.0-flash        … 新規プロジェクト等で無料枠 0 のことがある
+#
+# モデル一覧・Rate limits: https://aistudio.google.com/ → API keys → Rate limits
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# GEMINI_API_KEY はシークレットとして設定:
+#   npx wrangler secret put GEMINI_API_KEY
+# RELAY_AUTH_TOKEN はシークレットとして設定:
+#   npx wrangler secret put RELAY_AUTH_TOKEN

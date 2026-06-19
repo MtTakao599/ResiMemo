@@ -1,0 +1,158 @@
+package com.mttakao.resimemo.domain.ocr
+
+enum class OcrLineItemConfidence {
+    HIGH,
+    MEDIUM,
+    LOW
+}
+
+data class OcrLineItem(
+    val name: String,
+    val amount: Int?,
+    val quantity: Double? = null,
+    val rawLine: String? = null,
+    val storeItemCode: String? = null,
+    val taxType: String? = null,
+    /** AI解析が提案したカテゴリパス（例: "食費 > 食材 > 野菜"） */
+    val aiCategoryPath: String? = null
+)
+
+data class OcrExtractionDebug(
+    val productNameCandidates: List<String> = emptyList(),
+    val adoptedProductNameLines: List<String> = emptyList(),
+    val excludedProductNameLines: List<String> = emptyList(),
+    val recoveredProductNameLines: List<String> = emptyList(),
+    val recoveredProductNameReasons: List<String> = emptyList(),
+    val itemAmountCandidates: List<Int?> = emptyList(),
+    val rawAmountCandidates: List<Int> = emptyList(),
+    val normalizedAmountCandidates: List<Int> = emptyList(),
+    val amountCorrections: List<String> = emptyList(),
+    val subtotalCheckText: String? = null,
+    val excludedAmountReasons: List<String> = emptyList(),
+    val subtotalCandidates: List<Int> = emptyList(),
+    val taxCandidates: List<Int> = emptyList(),
+    val totalCandidates: List<Int> = emptyList(),
+    val paymentCandidates: List<Int> = emptyList(),
+    val excludedNumberCandidates: List<Int> = emptyList(),
+    val excludedLines: List<String> = emptyList(),
+    val adoptedLineItems: List<OcrLineItem> = emptyList(),
+    val adoptedReason: String? = null,
+    val rejectedReasons: List<String> = emptyList(),
+    val emptyItemsReason: String? = null,
+    val itemConfidence: OcrLineItemConfidence? = null,
+    val missingAmountCount: Int = 0,
+    val subtotalMatched: Boolean? = null,
+    val rejectedAsStrict: Boolean = false,
+    val lowConfidenceReason: String? = null,
+    val itemsDisplayMessage: String? = null,
+    val pairingWarnings: List<String> = emptyList(),
+    val debugWarnings: List<String> = emptyList(),
+    val coordinateExtractionUsed: Boolean = false,
+    val coordinateAdopted: Boolean = false,
+    val coordinateRejectedReason: String? = null,
+    val coordinateConfidence: OcrLineItemConfidence? = null,
+    val coordinatePairingNotes: List<String> = emptyList(),
+    val coordinateProductUnits: List<String> = emptyList(),
+    val coordinateAmountUnits: List<Int> = emptyList(),
+    val lineItemSource: String? = null,
+    val textExtractionAdopted: Boolean = true,
+    val finalAdoptedLineItems: List<OcrLineItem> = emptyList(),
+    val subtotalMatchedAmountSet: List<Int> = emptyList(),
+    val productNameOrderSource: String? = null,
+    val visionOrderedProductNames: List<String> = emptyList(),
+    val restaurantProfileDetected: Boolean = false,
+    val restaurantTableHeaderDetected: Boolean = false,
+    val restaurantTableZoneStart: Int? = null,
+    val restaurantTableZoneEnd: Int? = null,
+    val restaurantProductColumnCandidates: List<String> = emptyList(),
+    val restaurantUnitPriceColumnCandidates: List<Int> = emptyList(),
+    val restaurantQuantityColumnCandidates: List<Double> = emptyList(),
+    val restaurantAmountColumnCandidates: List<Int> = emptyList(),
+    val restaurantSelectedItems: List<String> = emptyList(),
+    val restaurantGenericFallbackUsed: Boolean = false,
+    val restaurantExtractionSource: String? = null,
+    val restaurantSummaryCandidates: List<Int> = emptyList(),
+    val restaurantExcludedUnitPriceCandidates: List<Int> = emptyList(),
+    val restaurantFallbackReason: String? = null,
+    val restaurantColumnProductNames: List<String> = emptyList(),
+    val restaurantColumnItemAmounts: List<Int> = emptyList(),
+    val restaurantColumnItemSum: Int? = null,
+    val restaurantColumnSummaryAmounts: List<Int> = emptyList(),
+    val restaurantAmountCorrectionMemos: List<String> = emptyList(),
+    val restaurantDroppedProductNameCandidates: List<String> = emptyList(),
+    val restaurantRejectedItemSets: List<String> = emptyList(),
+    val restaurantSelectedReason: String? = null,
+    val lawsonProfileDetected: Boolean = false,
+    val lawsonCoordinateItems: Int = 0,
+    val lawsonTextFallbackProductNames: List<String> = emptyList(),
+    val lawsonTextFallbackAmounts: List<Int> = emptyList(),
+    val lawsonTextFallbackItems: List<OcrLineItem> = emptyList(),
+    val lawsonTotalCandidates: List<Int> = emptyList(),
+    val lawsonExcludedTotalCandidates: List<Int> = emptyList(),
+    val lawsonTotalSource: String? = null,
+    val lawsonRejectedReason: String? = null,
+    val lawsonRejectedRegisterLines: List<String> = emptyList(),
+    val lawsonRejectedLongNumberAmounts: List<Int> = emptyList(),
+    val lawsonLightTaxAmountCandidates: List<Int> = emptyList(),
+    val lawsonAcceptedProductNames: List<String> = emptyList(),
+    val lawsonRejectedProductNames: List<String> = emptyList(),
+    val lawsonRejectedTotalCandidates: List<Int> = emptyList(),
+    val matsumotoDetectedProductLines: List<String> = emptyList(),
+    val matsumotoBareAmountAdoptions: List<String> = emptyList(),
+    val matsumotoExcludedTotalCandidates: List<String> = emptyList(),
+    val matsumotoAmountCorrections: List<String> = emptyList(),
+    val matsumotoAppliedDiscounts: List<String> = emptyList(),
+    val matsumotoRecoveredItems: List<String> = emptyList(),
+    val matsumotoTotalSource: String? = null,
+    val matsumotoTaxSource: String? = null,
+    val komedaProfileDetected: Boolean = false,
+    val komedaStoreNameSource: String? = null,
+    val komedaExcludedLines: List<String> = emptyList(),
+    val komedaAppliedTicketDiscounts: List<String> = emptyList(),
+    val komedaRejectedProductLines: List<String> = emptyList(),
+    val komedaAcceptedProductLines: List<String> = emptyList(),
+    val komedaTaxSource: String? = null,
+    val komedaTotalSource: String? = null,
+    val komedaExcludedTaxCandidates: List<String> = emptyList(),
+    val komedaExcludedPaymentLines: List<String> = emptyList(),
+    val storeProfileId: String? = null,
+    val aiParseEnabled: Boolean = false,
+    val aiParseEndpointConfigured: Boolean = false,
+    val aiParseAttempted: Boolean = false,
+    val aiParseSucceeded: Boolean = false,
+    val aiParseAdopted: Boolean = false,
+    val aiParseRejectedReason: String? = null,
+    val aiParseConfidence: String? = null,
+    val aiParseWarnings: List<String> = emptyList(),
+    val aiRawJsonPreview: String? = null,
+    val aiValidationResult: String? = null,
+    val aiParseSkippedByPolicy: Boolean = false,
+    val aiParseTriggerReason: String? = null,
+    val aiParseSkipReason: String? = null,
+    val aiParseFailureException: String? = null
+) {
+    @Deprecated("Use itemAmountCandidates", ReplaceWith("itemAmountCandidates"))
+    val amountCandidates: List<Int> get() = itemAmountCandidates.filterNotNull()
+}
+
+data class OcrExtractedData(
+    val rawText: String,
+    val storeName: String,
+    val purchasedAt: Long?,
+    val dateDisplayText: String? = null,
+    val totalAmount: Int?,
+    val subtotalAmount: Int? = null,
+    val taxAmount: Int? = null,
+    /** AI補助JSON取り込み時の内税フラグ（null の場合は従来どおり自動判定） */
+    val taxIncluded: Boolean? = null,
+    val lineItems: List<OcrLineItem>,
+    val debug: OcrExtractionDebug = OcrExtractionDebug()
+) {
+    fun itemsTotal(): Int = lineItems.mapNotNull { it.amount }.sum()
+
+    fun totalDifference(): Int? {
+        val total = totalAmount ?: return null
+        val tax = taxAmount ?: 0
+        return total - itemsTotal() - tax
+    }
+}

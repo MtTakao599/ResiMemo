@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="resimemo_prefs.xml" />
+    <exclude domain="sharedpref" path="resimemo_app_lock.xml" />
+    <exclude domain="database" path="resimemo.db" />
+    <exclude domain="file" path="receipt_images/" />
+</full-backup-content>
